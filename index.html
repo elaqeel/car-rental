@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EL-AQeeeL — Car Rental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --primary: #007bff; /* blue */
+        --black: #000000;
+        --muted: #f7fafc;
+      }
+      body {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial;
+      }
+      .carousel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 0.5rem;
+      }
+      .carousel img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: none;
+      }
+      .carousel img.active {
+        display: block;
+      }
+      @media (min-width: 768px) {
+        .carousel img {
+          height: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-gray-800">
+    <!-- NAV -->
+    <nav class="bg-white shadow sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center gap-4">
+            <a
+              href="#"
+              class="text-2xl font-extrabold"
+              style="color: var(--primary)"
+              >EL-AQeeeL</a
+            >
+            <span class="text-sm text-gray-500">Car Rentals</span>
+          </div>
+          <div class="hidden md:flex items-center space-x-6">
+            <a href="#fleet" class="hover:text-blue-600">Fleet</a>
+            <a href="#about" class="hover:text-blue-600">About</a>
+            <a href="#testimonials" class="hover:text-blue-600">Testimonials</a>
+            <a
+              href="#contact"
+              class="px-4 py-2 bg-[var(--primary)] text-white rounded-md hover:opacity-90"
+              >Book Now</a
+            >
+          </div>
+          <div class="md:hidden">
+            <button
+              id="mobile-toggle"
+              class="p-2 rounded-md border border-gray-200"
+            >
+              Menu
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+        <a href="#fleet" class="block py-2">Fleet</a>
+        <a href="#about" class="block py-2">About</a>
+        <a href="#testimonials" class="block py-2">Testimonials</a>
+        <a href="#contact" class="block py-2">Book Now</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="bg-gradient-to-r from-[var(--primary)] to-black text-white">
+      <div class="max-w-7xl mx-auto px-6 py-20 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+              Experience the road like never before with our Reliable rides and
+              easy bookings.
+            </h1>
+            <p class="mt-4 text-lg text-gray-100 max-w-xl">
+              EL-AQeeeL offers modern, well-maintained vehicles and flexible
+              rental plans — whether it’s a city trip or a weekend getaway.
+            </p>
+
+            <div class="mt-6 flex gap-3">
+              <a
+                href="#fleet"
+                class="px-6 py-3 bg-white text-[var(--black)] rounded-md font-semibold shadow"
+                >Browse Fleet</a
+              >
+              <a
+                href="#contact"
+                class="px-6 py-3 border border-white rounded-md text-white"
+                >Contact Us</a
+              >
+            </div>
+
+            <!-- quick booking form (hero) -->
+            <form class="mt-8 bg-white/10 p-4 rounded-md max-w-md">
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Pick-up city"
+                  class="flex-1 px-3 py-2 rounded-md bg-white/80 placeholder-gray-600"
+                />
+                <input type="date" class="px-3 py-2 rounded-md bg-white/80" />
+              </div>
+            </form>
+          </div>
+          <div class="hidden lg:block">
+            <!-- hero image placeholder -->
+            <div class="rounded-xl overflow-hidden shadow-lg">
+              <img
+                src="images/background.jpg"
+                alt="cars"
+                class="w-full h-72 object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FLEET / Projects -->
+    <section id="fleet" class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold">Our Fleet</h2>
+        <p class="text-gray-500">
+          6 vehicle classes — pick what fits your trip
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Vehicle 1 -->
+        <article class="bg-white rounded-lg shadow overflow-hidden">
+          <div class="carousel" data-images='["2020-toyota-yaris"]'></div>
+          <div class="p-5">
+            <h3 class="font-semibold text-xl">Compact — Toyota Yaris</h3>
+            <p class="text-sm text-gray-500 mt-2">
+              Fuel efficient, great for city driving. Seats 4.
+            </p>
+            <div class="mt-4 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-bold">$35</span>
+                <span class="text-sm text-gray-500">/day</span>
+              </div>
+              <a
+                href="#contact"
+                class="px-3 py-2 bg-[var(--primary)] text-white rounded-md"
+                >Book</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- Vehicle 2 -->
+        <article class="bg-white rounded-lg shadow overflow-hidden">
+          <div class="carousel" data-images='["2024-honda-accord"]'></div>
+          <div class="p-5">
+            <h3 class="font-semibold text-xl">Sedan — Honda Accord</h3>
+            <p class="text-sm text-gray-500 mt-2">
+              Comfortable and spacious. Seats 5.
+            </p>
+            <div class="mt-4 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-bold">$55</span>
+                <span class="text-sm text-gray-500">/day</span>
+              </div>
+              <a
+                href="#contact"
+                class="px-3 py-2 bg-[var(--primary)] text-white rounded-md"
+                >Book</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- Vehicle 3 -->
+        <article class="bg-white rounded-lg shadow overflow-hidden">
+          <div class="carousel" data-images='["2025-toyota-highlander"]'></div>
+          <div class="p-5">
+            <h3 class="font-semibold text-xl">SUV — Toyota Highlander</h3>
+            <p class="text-sm text-gray-500 mt-2">
+              Perfect for families and road trips. Seats 7.
+            </p>
+            <div class="mt-4 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-bold">$80</span>
+                <span class="text-sm text-gray-500">/day</span>
+              </div>
+              <a
+                href="#contact"
+                class="px-3 py-2 bg-[var(--primary)] text-white rounded-md"
+                >Book</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- Vehicle 4 -->
+        <article class="bg-white rounded-lg shadow overflow-hidden">
+          <div class="carousel" data-images='["2022-mercedes-benz-c300"]'></div>
+          <div class="p-5">
+            <h3 class="font-semibold text-xl">Luxury — Mercedes C-Class</h3>
+            <p class="text-sm text-gray-500 mt-2">
+              Premium comfort and style. Seats 5.
+            </p>
+            <div class="mt-4 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-bold">$150</span>
+                <span class="text-sm text-gray-500">/day</span>
+              </div>
+              <a
+                href="#contact"
+                class="px-3 py-2 bg-[var(--primary)] text-white rounded-md"
+                >Book</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- Vehicle 5 -->
+        <article class="bg-white rounded-lg shadow overflow-hidden">
+          <div class="carousel" data-images='["van ford.jpg"]'></div>
+          <div class="p-5">
+            <h3 class="font-semibold text-xl">Van — Ford Transit</h3>
+            <p class="text-sm text-gray-500 mt-2">
+              Cargo or group travel. Seats up to 12.
+            </p>
+            <div class="mt-4 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-bold">$95</span>
+                <span class="text-sm text-gray-500">/day</span>
+              </div>
+              <a
+                href="#contact"
+                class="px-3 py-2 bg-[var(--primary)] text-white rounded-md"
+                >Book</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- Vehicle 6 -->
+        <article class="bg-white rounded-lg shadow overflow-hidden">
+          <div class="carousel" data-images='["2025-mazda-mx-5"]'></div>
+          <div class="p-5">
+            <h3 class="font-semibold text-xl">Convertible — Mazda MX-5</h3>
+            <p class="text-sm text-gray-500 mt-2">
+              Fun weekend drive. Seats 2.
+            </p>
+            <div class="mt-4 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-bold">$120</span>
+                <span class="text-sm text-gray-500">/day</span>
+              </div>
+              <a
+                href="#contact"
+                class="px-3 py-2 bg-[var(--primary)] text-white rounded-md"
+                >Book</a
+              >
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="bg-gray-50 py-12">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="text-2xl font-bold">About EL-AQeeeL</h2>
+            <p class="mt-4 text-gray-600">
+              EL-AQeeeL provides dependable, affordable car rentals with clear
+              pricing, modern vehicles and friendly support. We operate in
+              multiple cities and make booking simple.
+            </p>
+            <ul class="mt-4 space-y-2 text-gray-600">
+              <li>• 24/7 roadside assistance</li>
+              <li>• Easy online booking & payments</li>
+              <li>• Clean, well-maintained fleet</li>
+            </ul>
+          </div>
+          <div>
+            <img
+              src="images/background.jpg"
+              alt="about"
+              class="rounded-lg shadow-lg w-full h-56 object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="max-w-6xl mx-auto px-6 py-12">
+      <h2 class="text-2xl font-bold text-center">What customers say</h2>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <blockquote class="bg-white p-6 rounded-lg shadow">
+          “Great service and a spotless car. Pickup was smooth.” — Aisha
+        </blockquote>
+        <blockquote class="bg-white p-6 rounded-lg shadow">
+          “Perfect for our weekend road trip. Highly recommended.” — Tom
+        </blockquote>
+        <blockquote class="bg-white p-6 rounded-lg shadow">
+          “Helpful staff and clear pricing. Will rent again.” — Kemi
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- CONTACT / BOOKING FORM -->
+    <section id="contact" class="bg-gray-50 py-12">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-2xl font-bold text-center">Book a vehicle</h2>
+        <form class="mt-6 bg-white p-6 rounded-lg shadow space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input
+              type="text"
+              placeholder="Full name"
+              class="px-4 py-3 border rounded-md w-full"
+            />
+            <input
+              type="email"
+              placeholder="Email address"
+              class="px-4 py-3 border rounded-md w-full"
+            />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input
+              type="text"
+              placeholder="Pick-up city"
+              class="px-4 py-3 border rounded-md w-full"
+            />
+            <input type="date" class="px-4 py-3 border rounded-md w-full" />
+            <input type="date" class="px-4 py-3 border rounded-md w-full" />
+          </div>
+          <select class="px-4 py-3 border rounded-md w-full">
+            <option selected>Choose vehicle type</option>
+            <option>Compact — Toyota Yaris</option>
+            <option>Sedan — Honda Accord</option>
+            <option>SUV — Toyota Highlander</option>
+            <option>Luxury — Mercedes C-Class</option>
+          </select>
+          <div class="flex justify-end">
+            <button
+              type="submit"
+              class="px-6 py-3 bg-[var(--primary)] text-white rounded-md"
+            >
+              Request Booking
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white py-8">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <p class="font-semibold">EL-AQeeeL</p>
+        <p class="text-sm text-gray-300 mt-2">
+          © <span id="yr"></span> EL-AQeeeL — All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // mobile menu toggle
+      const mobileToggle = document.getElementById("mobile-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileToggle.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // set footer year
+      document.getElementById("yr").textContent = new Date().getFullYear();
+
+      // Carousel logic: cycles a single <img> element through image list
+      document.querySelectorAll(".carousel").forEach((carousel) => {
+        const data = carousel.getAttribute("data-images");
+        let images = [];
+        try {
+          images = JSON.parse(data);
+        } catch (e) {
+          console.error("Invalid carousel data-images", e);
+        }
+        if (!images.length) return;
+
+        let idx = 0;
+        const img = document.createElement("img");
+        img.alt = "vehicle image";
+        img.src = `images/${images[idx]}`;
+        img.classList.add("active");
+        carousel.appendChild(img);
+
+        setInterval(() => {
+          idx = (idx + 1) % images.length;
+          img.src = `images/${images[idx]}`;
+        }, 3000);
+      });
+    </script>
+  </body>
+</html>
